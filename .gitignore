@@ -1,0 +1,25 @@
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+*.cache
+*.zip
+
+# Local scan data. These can include usernames, installed apps, and local paths.
+latest.tsv
+daily-snapshots.tsv
+snapshots.csv
+cleanup-log.txt
+startup-log.txt
+
+# Local backups generated while developing or replacing the app.
+*.bak
+*.bak_*
+*.old
+
+# OS/editor noise.
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
