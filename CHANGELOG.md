@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 - 2026-06-05
+
+- Added a dashboard with drive usage, cleanup estimate, daily trend, and largest watched paths.
+- Improved responsive UI layout so the header and action rows are less likely to be clipped.
+- Added empty states for Overview, Daily Growth, History, and Dashboard lists.
+- Added cleanup selection summary, select non-zero, clear, open selected, and view log actions.
+- Added dynamic Chrome/Edge profile cache detection instead of only checking `Default`.
+- Expanded scan-only visibility for user folders, major app data, installer caches, and Codex log size.
+- Added progress status text while estimating and scanning.
+- Updated docs and cleanup policy for scan-only vs cleanable locations.
+
 ## 0.3.0 - Unreleased
 
 - Reworked the UI around a stable left-side navigation layout.

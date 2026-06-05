@@ -5,6 +5,7 @@ C Drive Monitor is local-only.
 ## What the App Does
 
 - Reads selected local folders to estimate size and file count.
+- Detects local Chrome/Edge profile folders so browser cache estimates are not limited to one profile.
 - Writes local scan snapshots next to the executable.
 - Writes local cleanup and startup logs next to the executable.
 
@@ -38,3 +39,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check-personal-inf
 ```
 
 Also manually check screenshots and release zips. Screenshots can reveal usernames and installed apps.
+
+Do not publish the folder where you personally ran the executable unless you have removed local TSV and log files first.

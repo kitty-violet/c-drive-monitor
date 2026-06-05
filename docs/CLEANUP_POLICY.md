@@ -15,15 +15,18 @@ The user must:
 
 ## Current Cleanup Allowlist
 
-Only exact paths returned by the app's cleanup allowlist are eligible for deletion:
+Only exact paths returned by the app's cleanup allowlist are eligible for deletion.
+
+The app may detect multiple Chrome or Edge profiles. For each detected profile, only these cache-like folders are eligible:
+
+- `<browser profile>\Cache`
+- `<browser profile>\Code Cache`
+- `<browser profile>\GPUCache`
+- `<browser profile>\Service Worker\CacheStorage`
+
+The other exact cleanup targets are:
 
 - `%USERPROFILE%\AppData\Local\Temp`
-- `%USERPROFILE%\AppData\Local\Google\Chrome\User Data\Default\Cache`
-- `%USERPROFILE%\AppData\Local\Google\Chrome\User Data\Default\Code Cache`
-- `%USERPROFILE%\AppData\Local\Google\Chrome\User Data\Default\GPUCache`
-- `%USERPROFILE%\AppData\Local\Microsoft\Edge\User Data\Default\Cache`
-- `%USERPROFILE%\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache`
-- `%USERPROFILE%\AppData\Local\Microsoft\Edge\User Data\Default\GPUCache`
 - `%USERPROFILE%\AppData\Local\pip\Cache`
 - `%USERPROFILE%\AppData\Local\npm-cache`
 - `%USERPROFILE%\AppData\Roaming\Code\CachedExtensionVSIXs`
@@ -41,6 +44,7 @@ The app does not clean:
 - JetBrains folders.
 - MathWorks folders.
 - Arbitrary user documents, downloads, pictures, videos, or desktop files.
+- Browser profile databases, cookies, local storage, bookmarks, extensions, or login/session data.
 
 ## Deletion Behavior
 
@@ -49,6 +53,7 @@ The app does not clean:
 - Reparse points are not followed.
 - Empty directories under an allowed cleanup target may be removed.
 - The allowed cleanup target root itself is preserved.
+- Cleanup results are appended to `cleanup-log.txt` next to the executable.
 
 ## Adding a New Cleanup Target
 

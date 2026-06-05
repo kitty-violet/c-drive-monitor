@@ -6,6 +6,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $source = Join-Path $repoRoot "src\CDriveMonitor\DriveSpaceMonitor.cs"
+$icon = Join-Path $repoRoot "assets\CDriveMonitor.ico"
 
 if (-not $OutputDir) {
   $OutputDir = Join-Path $repoRoot "artifacts\bin"
@@ -25,6 +26,10 @@ if (-not $csc) {
 
 $out = Join-Path $OutputDir "CDriveMonitor.exe"
 
+if (-not (Test-Path $icon)) {
+  & (Join-Path $repoRoot "scripts\create-icon.ps1")
+}
+
 & $csc `
   /nologo `
   /target:winexe `
@@ -32,6 +37,7 @@ $out = Join-Path $OutputDir "CDriveMonitor.exe"
   /optimize+ `
   /warn:4 `
   /out:$out `
+  /win32icon:$icon `
   /r:System.dll `
   /r:System.Core.dll `
   /r:System.Windows.Forms.dll `
